@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waybill Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Scanner console</p>
+          <h1>Waybill verification and sync</h1>
+          <p class="lede">
+            Scan a waybill, classify its courier, play a courier-specific sound, detect duplicates, and keep logs plus pending items until you click sync.
+          </p>
+        </div>
+        <div class="status-card">
+          <div>
+            <span class="label">Connection</span>
+            <strong id="connectionStatus">Checking...</strong>
+          </div>
+          <div>
+            <span class="label">Sync target</span>
+            <strong id="syncTarget">Not configured</strong>
+          </div>
+          <div>
+            <span class="label">Last sync</span>
+            <strong id="lastSyncStatus">No sync yet</strong>
+          </div>
+          <button id="settingsButton" class="secondary">Sync settings</button>
+        </div>
+      </section>
+
+      <section class="scanner-panel">
+        <div class="scanner-input-wrap">
+          <label for="employeeName">Tagpicker / employee name</label>
+          <input
+            id="employeeName"
+            type="text"
+            list="employeeNameOptions"
+            autocomplete="off"
+            placeholder="Type or pick a name"
+          />
+          <datalist id="employeeNameOptions">
+            <option value="Justine"></option>
+            <option value="Jeffrey"></option>
+            <option value="Jerome"></option>
+            <option value="Jovan"></option>
+			<option value="Jovan"></option>
+			<option value="Macky"></option>
+			<option value="Ritchie"></option>
+          </datalist>
+        </div>
+
+        <div class="scanner-input-wrap">
+          <label for="scanInput">Scan waybill</label>
+          <input
+            id="scanInput"
+            type="text"
+            inputmode="latin"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="Scan here and press Enter"
+          />
+        </div>
+
+        <div class="metrics">
+          <div><span>Total scans</span><strong id="totalScans">0</strong></div>
+          <div><span>Queued offline</span><strong id="queuedCount">0</strong></div>
+          <div><span>Duplicate hits</span><strong id="duplicateCount">0</strong></div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <section class="results-panel">
+          <div class="section-head">
+            <h2>Latest scan</h2>
+            <button id="clearHistoryButton" class="ghost">Clear local history</button>
+          </div>
+          <div id="latestResult" class="empty-state">No scans yet. Start scanning to see results.</div>
+        </section>
+
+        <section class="history-panel">
+          <div class="section-head">
+            <h2>Scan history</h2>
+            <button id="syncNowButton" class="ghost">Sync & export</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" id="settingsForm">
+        <h2>Google Sheets sync</h2>
+        <p class="dialog-copy">
+          Paste the deployed Google Apps Script web app URL that writes into your sheet.
+        </p>
+        <label for="scriptUrl">Apps Script URL</label>
+        <input
+          id="scriptUrl"
+          name="scriptUrl"
+          type="url"
+          placeholder="https://script.google.com/macros/s/..."
+        />
+        <label class="checkbox">
+          <input id="speechEnabled" type="checkbox" />
+          Enable spoken courier alerts
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" class="ghost">Cancel</button>
+          <button id="saveSettingsButton" value="default">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="historyItemTemplate">
+      <article class="history-item">
+        <div>
+          <strong class="waybill"></strong>
+          <p class="meta"></p>
+        </div>
+        <span class="badge"></span>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

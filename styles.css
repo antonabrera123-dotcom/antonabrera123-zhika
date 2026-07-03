@@ -1,0 +1,341 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe7;
+  --bg-2: #dfe7f1;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-strong: rgba(255, 255, 255, 0.94);
+  --text: #1f2530;
+  --muted: #687385;
+  --accent: #1f6f8b;
+  --accent-2: #0f4c5c;
+  --success: #0f8a5f;
+  --warning: #cc6b1d;
+  --danger: #b42318;
+  --border: rgba(31, 37, 48, 0.12);
+  --shadow: 0 24px 60px rgba(31, 37, 48, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 111, 139, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(204, 107, 29, 0.18), transparent 22%),
+    linear-gradient(135deg, var(--bg), var(--bg-2));
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.shell {
+  width: min(1160px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.hero,
+.scanner-panel,
+.results-panel,
+.history-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.8fr 1fr;
+  border-radius: 28px;
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.76rem;
+  color: var(--accent-2);
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.98;
+}
+
+.lede {
+  margin: 14px 0 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.status-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  border-radius: 22px;
+  background: var(--panel-strong);
+  padding: 18px;
+}
+
+.status-card .label,
+.metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin-bottom: 4px;
+}
+
+.status-card strong,
+.metrics strong {
+  font-size: 1.1rem;
+}
+
+.secondary,
+.ghost {
+  background: rgba(31, 111, 139, 0.1);
+  color: var(--accent-2);
+}
+
+.scanner-panel {
+  margin-top: 18px;
+  border-radius: 28px;
+  padding: 24px;
+}
+
+.scanner-input-wrap label,
+.dialog-copy,
+.history-item .meta {
+  color: var(--muted);
+}
+
+.scanner-panel,
+.dialog-copy,
+.history-item .meta {
+  color: var(--muted);
+}
+
+.scanner-input-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+#scanInput,
+#scriptUrl {
+  border: 1px solid rgba(31, 37, 48, 0.18);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  outline: none;
+}
+
+#scanInput:focus,
+#scriptUrl:focus {
+  border-color: rgba(31, 111, 139, 0.55);
+  box-shadow: 0 0 0 4px rgba(31, 111, 139, 0.12);
+}
+
+#scanInput {
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.metrics > div {
+  border-radius: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(31, 37, 48, 0.08);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.results-panel,
+.history-panel {
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-head h2,
+.settings-dialog h2 {
+  margin: 0;
+}
+
+.empty-state {
+  border-radius: 20px;
+  border: 1px dashed rgba(31, 37, 48, 0.18);
+  padding: 20px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.result-card {
+  display: grid;
+  gap: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(31, 37, 48, 0.1);
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.result-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: rgba(31, 111, 139, 0.12);
+  color: var(--accent-2);
+}
+
+.badge.ok {
+  background: rgba(15, 138, 95, 0.14);
+  color: var(--success);
+}
+
+.badge.warn {
+  background: rgba(204, 107, 29, 0.14);
+  color: var(--warning);
+}
+
+.badge.bad {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--danger);
+}
+
+.history-list {
+  display: grid;
+  gap: 10px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 37, 48, 0.08);
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.history-item p {
+  margin: 4px 0 0;
+}
+
+.settings-dialog {
+  border: 1px solid rgba(31, 37, 48, 0.12);
+  border-radius: 24px;
+  padding: 0;
+  box-shadow: var(--shadow);
+  width: min(560px, calc(100% - 20px));
+}
+
+.settings-dialog::backdrop {
+  background: rgba(16, 22, 30, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.settings-dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  background: rgba(250, 248, 244, 0.98);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dialog-actions button:last-child,
+.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(31, 111, 139, 0.24);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
